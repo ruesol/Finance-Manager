@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface SettingsContextType {
   advancedMode: boolean;
@@ -30,6 +31,7 @@ const DEFAULT_SETTINGS: Settings = {
 };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
+  const { i18n } = useTranslation();
   const [settings, setSettings] = useState<Settings>(() => {
     try {
       const stored = localStorage.getItem(SETTINGS_STORAGE_KEY);
@@ -50,6 +52,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [settings]);
 
+  useEffect(() => {
+    if (i18n.language !== settings.language) {
+      i18n.changeLanguage(settings.language);
+    }
+  }, [settings.language, i18n]);
+
   const setAdvancedMode = (enabled: boolean) => {
     setSettings(prev => ({ ...prev, advancedMode: enabled }));
   };
@@ -60,6 +68,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = (language: string) => {
     setSettings(prev => ({ ...prev, language }));
+    i18n.changeLanguage(language);
   };
 
   const setTheme = (theme: string) => {

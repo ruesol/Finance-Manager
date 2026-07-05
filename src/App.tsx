@@ -3,11 +3,14 @@ import { SignInButton, SignUpButton, UserButton, useUser } from '@clerk/clerk-re
 import { Dashboard } from './Components/Dashboard';
 import { AccountList } from './Components/AccountList';
 import { TransactionsList } from './Components/TransactionsList';
+import { PWAInstallPrompt } from './Components/PWAInstallPrompt';
+import { useTranslation } from 'react-i18next';
 
 type Page = 'dashboard' | 'accounts' | 'transactions';
 type Theme = 'light' | 'dark' | 'system';
 
 function App() {
+  const { t } = useTranslation();
   const { isSignedIn, isLoaded } = useUser();
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [theme, setTheme] = useState<Theme>(() => {
@@ -17,10 +20,10 @@ function App() {
 
   useLayoutEffect(() => {
     const root = window.document.documentElement;
-    
+
     const applyTheme = (isDark: boolean) => {
       root.classList.remove('dark');
-      
+
       if (isDark) {
         root.classList.add('dark');
       }
@@ -29,14 +32,14 @@ function App() {
     if (theme === 'system') {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
       applyTheme(mediaQuery.matches);
-      
+
       const listener = (e: MediaQueryListEvent) => applyTheme(e.matches);
       mediaQuery.addEventListener('change', listener);
       return () => mediaQuery.removeEventListener('change', listener);
     } else {
       applyTheme(theme === 'dark');
     }
-    
+
     localStorage.setItem('theme', theme);
   }, [theme]);
 
@@ -64,7 +67,7 @@ function App() {
               <div className="text-4xl transform group-hover:scale-110 transition-transform duration-200">💰</div>
               <div>
                 <h1 className="text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Finance Manager</h1>
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium tracking-wide">Gestione Finanze Personali</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium tracking-wide">{t('app.personal_finance')}</p>
               </div>
             </div>
 
@@ -72,11 +75,10 @@ function App() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setCurrentPage('dashboard')}
-                className={`px-6 py-2.5 rounded-xl font-semibold transition-all duration-200 ${
-                  currentPage === 'dashboard'
+                className={`px-6 py-2.5 rounded-lg font-semibold transition-all duration-200 ${currentPage === 'dashboard'
                     ? 'bg-linear-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-white dark:bg-gray-700 dark:hover:bg-gray-700 hover:shadow-md'
-                }`}
+                  }`}
               >
                 <span className="flex items-center gap-2">
                   <span className="text-lg">📊</span>
@@ -85,11 +87,10 @@ function App() {
               </button>
               <button
                 onClick={() => setCurrentPage('accounts')}
-                className={`px-6 py-2.5 rounded-xl font-semibold transition-all duration-200 ${
-                  currentPage === 'accounts'
+                className={`px-6 py-2.5 rounded-lg font-semibold transition-all duration-200 ${currentPage === 'accounts'
                     ? 'bg-linear-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-white dark:bg-gray-700 dark:hover:bg-gray-700 hover:shadow-md'
-                }`}
+                  }`}
               >
                 <span className="flex items-center gap-2">
                   <span className="text-lg">🏦</span>
@@ -98,32 +99,31 @@ function App() {
               </button>
               <button
                 onClick={() => setCurrentPage('transactions')}
-                className={`px-6 py-2.5 rounded-xl font-semibold transition-all duration-200 ${
-                  currentPage === 'transactions'
+                className={`px-6 py-2.5 rounded-lg font-semibold transition-all duration-200 ${currentPage === 'transactions'
                     ? 'bg-linear-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-white dark:bg-gray-700 dark:hover:bg-gray-700 hover:shadow-md'
-                }`}
+                  }`}
               >
                 <span className="flex items-center gap-2">
                   <span className="text-lg">💸</span>
                   <span>Transazioni</span>
                 </span>
               </button>
-              
+
               {/* Auth Buttons */}
               {!isLoaded ? (
-                <div className="ml-2 p-3 rounded-xl bg-white dark:bg-gray-700 shadow-md">
+                <div className="ml-2 p-3 rounded-lg bg-white dark:bg-gray-700 shadow-md">
                   <span className="text-gray-500">⏳</span>
                 </div>
               ) : !isSignedIn ? (
                 <div className="flex items-center gap-2 ml-2">
                   <SignInButton mode="modal">
-                    <button className="px-4 py-2 rounded-xl bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:shadow-lg transition-all duration-200">
+                    <button className="px-4 py-2 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:shadow-lg transition-all duration-200">
                       Accedi
                     </button>
                   </SignInButton>
                   <SignUpButton mode="modal">
-                    <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold hover:shadow-lg transition-all duration-200">
+                    <button className="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold hover:shadow-lg transition-all duration-200">
                       Registrati
                     </button>
                   </SignUpButton>
@@ -133,11 +133,11 @@ function App() {
                   <UserButton afterSignOutUrl="/" />
                 </div>
               )}
-              
+
               {/* Theme Toggle */}
               <button
                 onClick={handleThemeChange}
-                className="p-3 rounded-xl bg-white hover:bg-white dark:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-200 shadow-md hover:shadow-lg"
+                className="p-3 rounded-lg bg-white hover:bg-white dark:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-200 shadow-md hover:shadow-lg"
                 title={`Tema: ${theme === 'system' ? 'Sistema' : theme === 'dark' ? 'Scuro' : 'Chiaro'}`}
               >
                 <span className="text-2xl">{getThemeIcon()}</span>
@@ -168,12 +168,12 @@ function App() {
               </p>
               <div className="flex items-center justify-center gap-3">
                 <SignInButton mode="modal">
-                  <button className="px-6 py-3 rounded-xl bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:shadow-lg transition-all duration-200">
+                  <button className="px-6 py-3 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:shadow-lg transition-all duration-200">
                     Accedi
                   </button>
                 </SignInButton>
                 <SignUpButton mode="modal">
-                  <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold hover:shadow-lg transition-all duration-200">
+                  <button className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold hover:shadow-lg transition-all duration-200">
                     Registrati
                   </button>
                 </SignUpButton>
@@ -200,6 +200,9 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* PWA Install Prompt */}
+      <PWAInstallPrompt />
     </div>
   );
 }

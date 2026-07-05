@@ -19,7 +19,8 @@ beforeAll(() => {
       (args[0].includes('Warning: ReactDOM.render') ||
        args[0].includes('Warning: useLayoutEffect') ||
        args[0].includes('Error loading dashboard') ||
-       args[0].includes('Not implemented: HTMLFormElement'))
+       args[0].includes('Not implemented: HTMLFormElement') ||
+       args[0].includes('not wrapped in act(...)'))
     ) {
       return;
     }
@@ -69,7 +70,18 @@ Object.defineProperty(window, 'localStorage', {
 });
 
 // Mock fetch for tests
-global.fetch = jest.fn() as jest.Mock;
+global.fetch = jest.fn((url: string) => {
+  if (url && url.toString().includes('dashboard')) {
+    return Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve({ recentTransactions: [], accounts: [], categoryStats: [], monthlyStats: [] }),
+    });
+  }
+  return Promise.resolve({
+    ok: true,
+    json: () => Promise.resolve([]),
+  });
+}) as jest.Mock;
 
 // Mock Clerk authentication
 jest.mock('@clerk/clerk-react', () => ({

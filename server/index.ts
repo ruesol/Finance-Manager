@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { clerkClient, verifyToken } from '@clerk/backend';
+import { ClerkClient, verifyToken } from '@clerk/backend';
 import { db, schema } from '../src/db/index';
 import { accounts, transactions, categories, tags, budgets } from '../src/db/schema';
 import { eq, isNull, gte, desc, sql, and, lte, between, or, like, asc } from 'drizzle-orm';
@@ -494,9 +494,8 @@ app.get('/api/currency/rates', authenticateClerk, async (req: any, res) => {
 
 // POST convert currency
 app.post('/api/currency/convert', authenticateClerk, async (req: any, res) => {
+  const { amount, from, to } = req.body;
   try {
-    const { amount, from, to } = req.body;
-    
     if (!amount || !from || !to) {
       return res.status(400).json({ error: 'Amount, from, and to currencies are required' });
     }
@@ -1056,9 +1055,27 @@ app.get('/api/analytics/year-comparison', authenticateClerk, async (req: any, re
 });
 
 // Start server
-app.listen(PORT, () => {
-  logger.info({ port: PORT }, 'API Server running');
+const server = app.listen(PORT, '0.0.0.0', () => {
+  logger.info({ port: PORT },'API Server running on ALL interfaces (0.0.0.0)');
   logger.info({ port: PORT, endpoint: '/api/dashboard/stats' }, 'Dashboard endpoint available');
   logger.info({ port: PORT, endpoint: '/api/accounts' }, 'Accounts endpoint available');
   logger.info({ port: PORT, endpoint: '/api/transactions' }, 'Transactions endpoint available');
 });
+
+// Graceful shutdown
+const gracefulShutdown = () => {
+  logger.info('Shutting down gracefully...');
+  server.close(() => {
+    logger.info('Server closed');
+    process.exit(0);
+  });
+  
+  // Force close after 5 seconds
+  setTimeout(() => {
+    logger.warn('Forcing shutdown');
+    process.exit(1);
+  }, 5000);
+};
+
+process.on('SIGTERM', gracefulShutdown);
+process.on('SIGINT', gracefulShutdown);

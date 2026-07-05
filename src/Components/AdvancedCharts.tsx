@@ -99,9 +99,9 @@ export function AdvancedCharts() {
   const monthlyExpenses: { [key: string]: number } = {};
   monthlyData.forEach((item) => {
     if (item.type === 'INCOME') {
-      monthlyIncomes[item.month] = item.total / 100;
+      monthlyIncomes[item.month] = Number(item.total) / 100;
     } else if (item.type === 'EXPENSE') {
-      monthlyExpenses[item.month] = Math.abs(item.total) / 100;
+      monthlyExpenses[item.month] = Math.abs(Number(item.total)) / 100;
     }
   });
 
@@ -122,7 +122,7 @@ export function AdvancedCharts() {
     yearGroups[key].push(item);
   });
 
-  const totalCategorySpending = categoryData.reduce((sum, cat) => sum + cat.total, 0);
+  const totalCategorySpending = categoryData.reduce((sum, cat) => sum + Number(cat.total), 0);
 
   return (
     <div className="space-y-8">
@@ -241,7 +241,7 @@ export function AdvancedCharts() {
         <div className="space-y-3">
           {categoryData.slice(0, 10).map((cat) => {
             const percentage = totalCategorySpending > 0
-              ? (cat.total / totalCategorySpending) * 100
+              ? (Number(cat.total) / totalCategorySpending) * 100
               : 0;
 
             return (
@@ -252,7 +252,7 @@ export function AdvancedCharts() {
                     <span className="font-medium">{cat.categoryName}</span>
                     <span className="text-sm text-gray-500">({cat.count} transazioni)</span>
                   </div>
-                  <span className="font-semibold">€{(cat.total / 100).toFixed(2)}</span>
+                  <span className="font-semibold">€{(Number(cat.total) / 100).toFixed(2)}</span>
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
                   <div
@@ -290,8 +290,8 @@ export function AdvancedCharts() {
                 yearData.reduce((acc: any, item) => {
                   const year = item.year;
                   if (!acc[year]) acc[year] = { income: 0, expense: 0 };
-                  if (item.type === 'INCOME') acc[year].income += item.total;
-                  if (item.type === 'EXPENSE') acc[year].expense += Math.abs(item.total);
+                  if (item.type === 'INCOME') acc[year].income += Number(item.total);
+                  if (item.type === 'EXPENSE') acc[year].expense += Math.abs(Number(item.total));
                   return acc;
                 }, {})
               )

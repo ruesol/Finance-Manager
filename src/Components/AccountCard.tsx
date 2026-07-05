@@ -55,10 +55,10 @@ export function AccountCard() {
 
   const handleDeposit = () => {
     if (!account || !amount) return;
-    
+
     const cents = Math.round(parseFloat(amount) * 100);
     const result = account.deposit(cents);
-    
+
     if (result.success) {
       setAccount(new Account(account));
       saveAccount(account);
@@ -73,10 +73,10 @@ export function AccountCard() {
 
   const handleWithdraw = () => {
     if (!account || !amount) return;
-    
+
     const cents = Math.round(parseFloat(amount) * 100);
     const result = account.withdraw(cents);
-    
+
     if (result.success) {
       setAccount(new Account(account));
       saveAccount(account);
@@ -92,7 +92,7 @@ export function AccountCard() {
   if (!account) return <div>Loading account...</div>;
 
   return (
-    <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 rounded-2xl shadow-xl p-6 text-white mb-6">
+    <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 rounded-lg shadow-xl p-6 text-white mb-6">
       {/* Account Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -118,11 +118,10 @@ export function AccountCard() {
 
       {/* Message */}
       {message && (
-        <div className={`mb-4 p-3 rounded-lg ${
-          message.type === 'success' 
-            ? 'bg-green-500/20 border border-green-400/30' 
+        <div className={`mb-4 p-3 rounded-lg ${message.type === 'success'
+            ? 'bg-green-500/20 border border-green-400/30'
             : 'bg-red-500/20 border border-red-400/30'
-        }`}>
+          }`}>
           <p className="text-sm font-medium">{message.text}</p>
         </div>
       )}
@@ -156,7 +155,7 @@ export function AccountCard() {
             - Withdraw
           </button>
         </div>
-        
+
         {/* Quick Actions */}
         <div className="mt-3 flex gap-2">
           <button

@@ -251,6 +251,8 @@ export function CategoryManager() {
                         formData.color === color ? 'ring-2 ring-gray-900 ring-offset-2' : ''
                       }`}
                       style={{ backgroundColor: color }}
+                      title={`Seleziona colore ${color}`}
+                      aria-label={`Seleziona colore ${color}`}
                     />
                   ))}
                 </div>
@@ -318,6 +320,7 @@ export function CategoryManager() {
                   <div
                     className="w-6 h-6 rounded-full border-2 border-gray-300"
                     style={{ backgroundColor: category.color || '#3B82F6' }}
+                    title={`Colore categoria: ${category.color || '#3B82F6'}`}
                   />
                   <button
                     onClick={() => handleEdit(category)}

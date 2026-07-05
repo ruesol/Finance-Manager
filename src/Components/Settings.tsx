@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useSettings } from '../Context/SettingsContext';
+import { useTranslation } from 'react-i18next';
 
 interface SettingsProps {
   onClose: () => void;
 }
 
 export default function Settings({ onClose }: SettingsProps) {
+  const { t } = useTranslation();
   const { 
     advancedMode, 
     setAdvancedMode, 
@@ -32,7 +34,7 @@ export default function Settings({ onClose }: SettingsProps) {
       <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
-          <h2 className="text-2xl font-bold text-gray-900">⚙️ Impostazioni</h2>
+          <h2 className="text-2xl font-bold text-gray-900">⚙️ {t('app.settings')}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
@@ -104,7 +106,7 @@ export default function Settings({ onClose }: SettingsProps) {
           {/* Language Section */}
           <div className="border-b pb-4">
             <label htmlFor="languageSelect" className="block text-sm font-medium text-gray-700 mb-2">
-              🌍 Lingua
+              🌍 {t('settings.language')}
             </label>
             <select
               id="languageSelect"
@@ -112,18 +114,18 @@ export default function Settings({ onClose }: SettingsProps) {
               onChange={(e) => setLanguage(e.target.value)}
               className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="it">Italiano</option>
-              <option value="en">English</option>
-              <option value="es">Español</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
+              <option value="it">{t('settings.italian')}</option>
+              <option value="en">{t('settings.english')}</option>
+              <option value="es">{t('settings.spanish')}</option>
+              <option value="fr">{t('settings.french')}</option>
+              <option value="de">{t('settings.german')}</option>
             </select>
           </div>
 
           {/* Theme Section */}
           <div className="border-b pb-4">
             <label htmlFor="themeSelect" className="block text-sm font-medium text-gray-700 mb-2">
-              🎨 Tema
+              🎨 {t('settings.theme')}
             </label>
             <select
               id="themeSelect"
@@ -131,19 +133,24 @@ export default function Settings({ onClose }: SettingsProps) {
               onChange={(e) => setTheme(e.target.value)}
               className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="light">Chiaro</option>
-              <option value="dark">Scuro</option>
-              <option value="auto">Automatico</option>
+              <option value="light">{t('settings.themeLight')}</option>
+              <option value="dark">{t('settings.themeDark')}</option>
+              <option value="auto">{t('settings.themeAuto')}</option>
             </select>
           </div>
 
           {/* Info Section */}
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-            <h3 className="text-sm font-semibold text-gray-900 mb-2">ℹ️ Informazioni</h3>
+            <h3 className="text-sm font-semibold text-gray-900 mb-2">ℹ️ {t('settings.info')}</h3>
             <div className="space-y-1 text-xs text-gray-600">
-              <p><strong>Versione:</strong> 1.2.0</p>
-              <p><strong>Ultimo aggiornamento:</strong> Dicembre 2025</p>
+              <p><strong>{t('settings.version')}:</strong> 1.2.0</p>
+              <p><strong>{t('settings.lastUpdate')}:</strong> Dicembre 2025</p>
               <p><strong>Repository:</strong> Finance Manager</p>
+              <p className="mt-2 pt-2 border-t border-gray-300">
+                <strong>PWA:</strong> {window.matchMedia('(display-mode: standalone)').matches 
+                  ? `✅ ${t('settings.pwaInstalled')}` 
+                  : `📱 ${t('settings.pwaAvailable')}`}
+              </p>
             </div>
           </div>
 

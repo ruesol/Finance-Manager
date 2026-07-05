@@ -197,7 +197,7 @@ const filteredTransactions = transactions.filter(t => {
 All styling uses Tailwind utility classes:
 
 ```tsx
-<div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 hover:shadow-lg transition-shadow">
+<div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
 ```
 
 ### Common Patterns
@@ -211,7 +211,7 @@ All styling uses Tailwind utility classes:
 
 **Button Component**:
 ```tsx
-<button className="px-6 py-2.5 rounded-xl font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+<button className="px-6 py-2.5 rounded-lg font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
   Click Me
 </button>
 ```

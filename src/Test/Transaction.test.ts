@@ -205,7 +205,7 @@ describe('Transaction', () => {
         });
 
         it('should have date in the future (for scheduled transactions)', () => {
-            const futureDate = new Date('2026-01-01');
+            const futureDate = new Date('2030-01-01');
             const transaction: Transaction = {
                 ...baseTransaction,
                 date: futureDate,

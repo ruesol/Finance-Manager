@@ -1,12 +1,20 @@
 import { db } from './index';
 import { accounts, transactions, categories, tags, transactionTags } from './schema';
+import { eq } from 'drizzle-orm';
 
 async function seed() {
   console.log('🌱 Seeding database...\n');
 
-  const TEST_USER_ID = 'user_test_demo_123';
+  const TEST_USER_ID = 'user_37UhdFSCN89dNSMeDvKgvCi6yjZ'; // 'ruesol-primo' Clerk ID
 
   try {
+    console.log('🧹 Cleaning up previous test data for this user...');
+    // Clean up previous data for this user to avoid duplicates
+    await db.delete(transactions).where(eq(transactions.userId, TEST_USER_ID));
+    await db.delete(accounts).where(eq(accounts.userId, TEST_USER_ID));
+    await db.delete(categories).where(eq(categories.userId, TEST_USER_ID));
+    await db.delete(tags).where(eq(tags.userId, TEST_USER_ID));
+
     console.log('📊 Creating accounts...');
     const accountsData = await db.insert(accounts).values([
       {
@@ -17,7 +25,7 @@ async function seed() {
         description: 'Conto principale per spese quotidiane',
         icon: '🏦',
         color: '#3B82F6',
-        accountNumber: 'IT60X0542811101000000123456',
+        accountNumber: `IT60X0542811101${Date.now().toString().slice(-12)}`,
         userId: TEST_USER_ID
       },
       {
@@ -48,7 +56,7 @@ async function seed() {
         description: 'Carta di credito Visa',
         icon: '💳',
         color: '#EF4444',
-        accountNumber: '**** **** **** 4567',
+        accountNumber: `**** **** **** ${Math.floor(1000 + Math.random() * 9000)}`,
         userId: TEST_USER_ID
       },
       {

@@ -252,14 +252,14 @@ p-12  // 3rem (48px)
 ### Card Pattern
 
 ```tsx
-<div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border-2 border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow">
+<div className="bg-white dark:bg-gray-800 rounded-lg shadow-md border-2 border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow">
   {/* Card content */}
 </div>
 ```
 
 **Breakdown**:
 - `bg-white dark:bg-gray-800`: Background color
-- `rounded-2xl`: Large border radius
+- `rounded-lg`: Large border radius
 - `shadow-md`: Medium shadow
 - `border-2 border-gray-100 dark:border-gray-700`: Border
 - `p-6`: Padding
@@ -269,7 +269,7 @@ p-12  // 3rem (48px)
 
 **Primary Button**:
 ```tsx
-<button className="px-6 py-2.5 rounded-xl font-semibold bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl transition-all duration-200">
+<button className="px-6 py-2.5 rounded-lg font-semibold bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl transition-all duration-200">
   Click Me
 </button>
 ```

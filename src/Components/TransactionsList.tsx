@@ -30,18 +30,18 @@ export function TransactionsList() {
   const [categoriesList, setCategoriesList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Filters
   const [filterType, setFilterType] = useState<string>('ALL');
   const [filterAccount, setFilterAccount] = useState<string>('ALL');
   const [filterCategory, setFilterCategory] = useState<string>('ALL');
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
-  
+
   // Pagination
   const [page, setPage] = useState(1);
   const itemsPerPage = 20;
-  
+
   // Add transaction form
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -96,9 +96,9 @@ export function TransactionsList() {
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
       });
-      
+
       if (!response.ok) throw new Error('Failed to delete transaction');
-      
+
       loadData();
     } catch (error) {
       console.error('Error deleting transaction:', error);
@@ -197,7 +197,7 @@ export function TransactionsList() {
         </div>
         <button
           onClick={() => setShowAddForm(!showAddForm)}
-          className="px-6 py-3 bg-linear-to-r from-blue-600 to-blue-700 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2"
+          className="px-6 py-3 bg-linear-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2"
         >
           <span className="text-2xl">{showAddForm ? '✕' : '+'}</span>
           <span>{showAddForm ? 'Annulla' : 'Nuova Transazione'}</span>
@@ -227,7 +227,7 @@ export function TransactionsList() {
       )}
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-700/80 backdrop-blur-sm rounded-2xl shadow-lg border-2 border-gray-100 p-3 mb-8">
+      <div className="bg-white dark:bg-gray-700/80 backdrop-blur-sm rounded-lg shadow-lg border-2 border-gray-100 p-3 mb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {/* Search */}
           <div className="lg:col-span-2">
@@ -236,7 +236,7 @@ export function TransactionsList() {
               placeholder="🔍 Cerca per descrizione o negozio..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full dark:text-gray-400 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              className="w-full dark:text-gray-400 px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
             />
           </div>
 
@@ -246,7 +246,7 @@ export function TransactionsList() {
               title="Filtra per tipo"
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
+              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
             >
               <option value="ALL">Tutti i tipi</option>
               <option value="INCOME">Entrate</option>
@@ -261,7 +261,7 @@ export function TransactionsList() {
               title="Filtra per conto"
               value={filterAccount}
               onChange={(e) => setFilterAccount(e.target.value)}
-              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
+              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
             >
               <option value="ALL">Tutti i conti</option>
               {accountsList.map(acc => (
@@ -278,7 +278,7 @@ export function TransactionsList() {
               title="Filtra per categoria"
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
+              className="w-full dark:text-gray-100 px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium"
             >
               <option value="ALL">Tutte le categorie</option>
               {categoriesList.map(cat => (
@@ -310,7 +310,7 @@ export function TransactionsList() {
       </div>
 
       {/* Transactions List */}
-      <div className="bg-white dark:bg-gray-700 rounded-2xl shadow-xl border-2 border-gray-100 overflow-hidden p-2">
+      <div className="bg-white dark:bg-gray-700 rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden p-2">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-linear-to-r from-gray-50 to-gray-100 border-b-2 border-gray-200">
@@ -368,11 +368,10 @@ export function TransactionsList() {
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className={`text-base font-bold ${
-                      tx.type === 'INCOME' ? 'text-green-600' : 
-                      tx.type === 'EXPENSE' ? 'text-red-600' : 
-                      'text-blue-600'
-                    }`}>
+                    <span className={`text-base font-bold ${tx.type === 'INCOME' ? 'text-green-600' :
+                      tx.type === 'EXPENSE' ? 'text-red-600' :
+                        'text-blue-600'
+                      }`}>
                       {tx.type === 'INCOME' ? '+' : tx.type === 'EXPENSE' ? '-' : ''}
                       {formatCurrency(tx.amount, tx.currency)}
                     </span>

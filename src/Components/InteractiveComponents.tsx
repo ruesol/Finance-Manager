@@ -13,7 +13,7 @@ export function Modal({ isOpen, onClose, title, icon, children }: ModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-slideUp">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-slideUp">
         {/* Header */}
         <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 text-white px-6 py-4 rounded-t-2xl flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -50,14 +50,14 @@ interface StatCardProps {
   detailContent?: React.ReactNode;
 }
 
-export function InteractiveStatCard({ 
-  title, 
-  value, 
-  subtitle, 
-  icon, 
+export function InteractiveStatCard({
+  title,
+  value,
+  subtitle,
+  icon,
   gradient,
   onClick,
-  detailContent 
+  detailContent
 }: StatCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -75,9 +75,8 @@ export function InteractiveStatCard({
   return (
     <>
       <div
-        className={`group ${gradient} rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 text-white transform hover:-translate-y-2 ${
-          isClickable ? 'cursor-pointer' : ''
-        }`}
+        className={`group ${gradient} rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 p-6 text-white transform hover:-translate-y-2 ${isClickable ? 'cursor-pointer' : ''
+          }`}
         onClick={handleClick}
       >
         <div className="flex items-center justify-between mb-3">
@@ -136,7 +135,7 @@ export function InteractiveAccountCard({ account, formatCurrency, detailContent 
     <>
       <div
         onClick={() => setIsModalOpen(true)}
-        className="bg-white dark:bg-gray-700 rounded-xl shadow-md border-2 border-gray-200 dark:border-gray-600 p-6 hover:shadow-xl hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 cursor-pointer transform hover:-translate-y-1 group"
+        className="bg-white dark:bg-gray-700 rounded-lg shadow-md border-2 border-gray-200 dark:border-gray-600 p-6 hover:shadow-xl hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 cursor-pointer transform hover:-translate-y-1 group"
         style={{ borderLeftWidth: '6px', borderLeftColor: account.color }}
       >
         <div className="flex items-start justify-between mb-4">
@@ -161,11 +160,10 @@ export function InteractiveAccountCard({ account, formatCurrency, detailContent 
         </div>
         <div className="mt-4 flex items-end justify-between">
           <div>
-            <div className={`text-3xl font-bold ${
-              account.balance >= 0 
-                ? 'text-gray-900 dark:text-gray-100' 
-                : 'text-red-600 dark:text-red-400'
-            }`}>
+            <div className={`text-3xl font-bold ${account.balance >= 0
+              ? 'text-gray-900 dark:text-gray-100'
+              : 'text-red-600 dark:text-red-400'
+              }`}>
               {formatCurrency(account.balance, account.currency)}
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -198,12 +196,12 @@ export function SimpleBarChart({ data, title }: SimpleChartProps) {
   const maxValue = Math.max(...data.map(d => Math.abs(d.value)));
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-6">
+    <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6">
       <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-6">{title}</h3>
       <div className="space-y-4">
         {data.map((item, index) => {
           const percentage = maxValue > 0 ? (Math.abs(item.value) / maxValue) * 100 : 0;
-          
+
           return (
             <div key={index} className="space-y-2">
               <div className="flex justify-between items-center">
@@ -256,11 +254,11 @@ export function SimplePieChart({ data, title }: SimpleChartProps) {
   });
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-6">
+    <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6">
       <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-6 text-center">
         {title}
       </h3>
-      
+
       <div className="flex flex-col md:flex-row items-center gap-8">
         {/* Simple pie visualization */}
         <div className="relative w-48 h-48 mx-auto">

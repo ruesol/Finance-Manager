@@ -1,5 +1,12 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from '../App';
+import { SettingsProvider } from '../Context/SettingsContext';
+
+const renderApp = () => render(
+    <SettingsProvider>
+        <App />
+    </SettingsProvider>
+);
 
 describe('App Component', () => {
     beforeEach(() => {
@@ -10,21 +17,21 @@ describe('App Component', () => {
 
     describe('Initial Render', () => {
         it('should render the app with navigation', () => {
-            render(<App />);
+            renderApp();
             
             expect(screen.getByText('Finance Manager')).toBeInTheDocument();
             expect(screen.getByText('Gestione Finanze Personali')).toBeInTheDocument();
         });
 
         it('should render dashboard by default', () => {
-            render(<App />);
+            renderApp();
             
             const dashboardButton = screen.getByRole('button', { name: /dashboard/i });
             expect(dashboardButton).toHaveClass('bg-linear-to-r');
         });
 
         it('should render all navigation buttons', () => {
-            render(<App />);
+            renderApp();
             
             expect(screen.getByRole('button', { name: /dashboard/i })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: /conti/i })).toBeInTheDocument();
@@ -32,7 +39,7 @@ describe('App Component', () => {
         });
 
         it('should render theme toggle button', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -45,14 +52,14 @@ describe('App Component', () => {
         });
 
         it('should render footer', () => {
-            render(<App />);
+            renderApp();
             
             expect(screen.getByText(/Finance Manager v1.0/i)).toBeInTheDocument();
             expect(screen.getByText(/Dati salvati in PostgreSQL/i)).toBeInTheDocument();
         });
 
         it('should display current year in footer', () => {
-            render(<App />);
+            renderApp();
             
             const currentYear = new Date().getFullYear();
             expect(screen.getByText(new RegExp(currentYear.toString()))).toBeInTheDocument();
@@ -61,7 +68,7 @@ describe('App Component', () => {
 
     describe('Navigation', () => {
         it('should switch to accounts page', () => {
-            render(<App />);
+            renderApp();
             
             const accountsButton = screen.getByRole('button', { name: /conti/i });
             fireEvent.click(accountsButton);
@@ -70,7 +77,7 @@ describe('App Component', () => {
         });
 
         it('should switch to transactions page', () => {
-            render(<App />);
+            renderApp();
             
             const transactionsButton = screen.getByRole('button', { name: /transazioni/i });
             fireEvent.click(transactionsButton);
@@ -79,7 +86,7 @@ describe('App Component', () => {
         });
 
         it('should switch back to dashboard', () => {
-            render(<App />);
+            renderApp();
             
             // Go to accounts
             const accountsButton = screen.getByRole('button', { name: /conti/i });
@@ -93,7 +100,7 @@ describe('App Component', () => {
         });
 
         it('should maintain only one active page at a time', () => {
-            render(<App />);
+            renderApp();
             
             const dashboardButton = screen.getByRole('button', { name: /dashboard/i });
             const accountsButton = screen.getByRole('button', { name: /conti/i });
@@ -116,14 +123,14 @@ describe('App Component', () => {
 
     describe('Theme Management', () => {
         it('should start with system theme by default', () => {
-            render(<App />);
+            renderApp();
             
             const themeIcon = screen.getByText('💻');
             expect(themeIcon).toBeInTheDocument();
         });
 
         it('should cycle through themes: light → dark → system', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -149,7 +156,7 @@ describe('App Component', () => {
         });
 
         it('should apply dark class when dark theme selected', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -170,7 +177,7 @@ describe('App Component', () => {
         });
 
         it('should remove dark class when light theme selected', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -188,7 +195,7 @@ describe('App Component', () => {
         });
 
         it('should persist theme to localStorage', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -211,7 +218,7 @@ describe('App Component', () => {
         it('should load theme from localStorage on mount', () => {
             localStorage.setItem('theme', 'dark');
             
-            render(<App />);
+            renderApp();
             
             expect(screen.getByText('🌙')).toBeInTheDocument();
         });
@@ -229,7 +236,7 @@ describe('App Component', () => {
                 dispatchEvent: jest.fn(),
             }));
             
-            render(<App />);
+            renderApp();
             
             // Should be in system mode
             expect(screen.getByText('💻')).toBeInTheDocument();
@@ -257,7 +264,7 @@ describe('App Component', () => {
                 dispatchEvent: jest.fn(),
             }));
             
-            render(<App />);
+            renderApp();
             
             // Should be in system mode (light)
             expect(screen.getByText('💻')).toBeInTheDocument();
@@ -273,7 +280,7 @@ describe('App Component', () => {
         });
 
         it('should have correct title attribute on theme button', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -292,13 +299,13 @@ describe('App Component', () => {
             localStorage.setItem('theme', 'invalid-theme');
             
             // Should fallback to system
-            render(<App />);
+            renderApp();
             
             expect(screen.getByText('💻')).toBeInTheDocument();
         });
 
         it('should handle rapid navigation changes', () => {
-            render(<App />);
+            renderApp();
             
             const dashboardButton = screen.getByRole('button', { name: /dashboard/i });
             const accountsButton = screen.getByRole('button', { name: /conti/i });
@@ -315,7 +322,7 @@ describe('App Component', () => {
         });
 
         it('should handle rapid theme changes', () => {
-            render(<App />);
+            renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -337,7 +344,7 @@ describe('App Component', () => {
 
     describe('Accessibility', () => {
         it('should have semantic HTML structure', () => {
-            render(<App />);
+            renderApp();
             
             expect(screen.getByRole('navigation')).toBeInTheDocument();
             expect(screen.getByRole('main')).toBeInTheDocument();
@@ -345,7 +352,7 @@ describe('App Component', () => {
         });
 
         it('should have clickable buttons with proper roles', () => {
-            render(<App />);
+            renderApp();
             
             const buttons = screen.getAllByRole('button');
             expect(buttons.length).toBeGreaterThan(0);
@@ -358,7 +365,7 @@ describe('App Component', () => {
 
     describe('Performance', () => {
         it('should not re-render unnecessarily on theme change', () => {
-            const { rerender } = render(<App />);
+            const { rerender } = renderApp();
             
             const themeButtons = screen.getAllByRole('button');
             const themeButton = themeButtons.find(btn => 
@@ -371,7 +378,11 @@ describe('App Component', () => {
             fireEvent.click(themeButton!);
             
             // Re-render should not cause issues
-            rerender(<App />);
+            rerender(
+                <SettingsProvider>
+                    <App />
+                </SettingsProvider>
+            );
             
             expect(screen.getByText('Finance Manager')).toBeInTheDocument();
         });
